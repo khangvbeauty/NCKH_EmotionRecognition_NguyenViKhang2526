@@ -1,0 +1,33 @@
+# Virtual environment
+nckh_env/
+env/
+venv/
+
+# Datasets (quá lớn)
+data/RAVDESS/
+data/CREMA-D/
+data/*.npy
+data/*.pkl
+data/*.csv
+
+# Models
+models/*.h5
+models/*.pkl
+
+# Results
+results/*.png
+results/*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

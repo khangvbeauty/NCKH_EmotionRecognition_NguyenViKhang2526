@@ -1,0 +1,867 @@
+{
+  "6fc5598d-4b4b-44bf-a78b-fb525934bf72": {
+    "session_id": "6fc5598d-4b4b-44bf-a78b-fb525934bf72",
+    "meta": {
+      "subject_id": "S001",
+      "age": "22",
+      "gender": "Female",
+      "condition": "noisy",
+      "notes": null
+    },
+    "emotions": [
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9432892203330994,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "angry",
+        "confidence": 0.9412996172904968,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.25487861037254333,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.6856977939605713,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "angry",
+        "confidence": 0.3020244836807251,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9735913276672363,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "angry",
+        "confidence": 0.7223347425460815,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.7197637557983398,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.7301297783851624,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "happy",
+        "confidence": 0.5765259265899658,
+        "emoji": "😊",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "happy",
+        "confidence": 0.6044718623161316,
+        "emoji": "😊",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.657352089881897,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "angry",
+        "confidence": 0.8848434686660767,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9598337411880493,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.6543384790420532,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.6081283092498779,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.6031664609909058,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.5250680446624756,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      }
+    ],
+    "created_at": "2026-03-02T22:37:50.351129"
+  },
+  "9e1d4faa-54a0-4f8d-99ca-89173c90293a": {
+    "session_id": "9e1d4faa-54a0-4f8d-99ca-89173c90293a",
+    "meta": {
+      "subject_id": "S001",
+      "age": "22",
+      "gender": "Male",
+      "condition": "phone",
+      "notes": null
+    },
+    "emotions": [
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.9804527759552002,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "3.0s",
+        "emotion": "sad",
+        "confidence": 0.8631764054298401,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "6.0s",
+        "emotion": "disgust",
+        "confidence": 0.9954408407211304,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "9.0s",
+        "emotion": "disgust",
+        "confidence": 0.5152562260627747,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "12.0s",
+        "emotion": "disgust",
+        "confidence": 0.9401288628578186,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "15.0s",
+        "emotion": "disgust",
+        "confidence": 0.9704331159591675,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "18.0s",
+        "emotion": "calm",
+        "confidence": 0.9289613962173462,
+        "emoji": "😌",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "21.0s",
+        "emotion": "angry",
+        "confidence": 0.6413164734840393,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "24.0s",
+        "emotion": "disgust",
+        "confidence": 0.8391229510307312,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "27.0s",
+        "emotion": "happy",
+        "confidence": 0.9187856912612915,
+        "emoji": "😊",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "30.0s",
+        "emotion": "angry",
+        "confidence": 0.5143724679946899,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "33.0s",
+        "emotion": "disgust",
+        "confidence": 0.9232093691825867,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "36.0s",
+        "emotion": "happy",
+        "confidence": 0.7245293259620667,
+        "emoji": "😊",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "39.0s",
+        "emotion": "happy",
+        "confidence": 0.5944525599479675,
+        "emoji": "😊",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "42.0s",
+        "emotion": "calm",
+        "confidence": 0.9989039897918701,
+        "emoji": "😌",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "45.0s",
+        "emotion": "happy",
+        "confidence": 0.8340978622436523,
+        "emoji": "😊",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "48.0s",
+        "emotion": "disgust",
+        "confidence": 0.5318604111671448,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "51.0s",
+        "emotion": "calm",
+        "confidence": 0.9502362012863159,
+        "emoji": "😌",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "54.0s",
+        "emotion": "disgust",
+        "confidence": 0.7434043884277344,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "57.0s",
+        "emotion": "disgust",
+        "confidence": 0.9765724539756775,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "60.0s",
+        "emotion": "sad",
+        "confidence": 0.4909898042678833,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "63.0s",
+        "emotion": "disgust",
+        "confidence": 0.941989004611969,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "66.0s",
+        "emotion": "disgust",
+        "confidence": 0.8979877233505249,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "69.0s",
+        "emotion": "disgust",
+        "confidence": 0.9637001752853394,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "72.0s",
+        "emotion": "disgust",
+        "confidence": 0.8902757167816162,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "75.0s",
+        "emotion": "angry",
+        "confidence": 0.42354103922843933,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "78.0s",
+        "emotion": "sad",
+        "confidence": 0.7361067533493042,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "81.0s",
+        "emotion": "disgust",
+        "confidence": 0.998831570148468,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "84.0s",
+        "emotion": "happy",
+        "confidence": 0.6554074883460999,
+        "emoji": "😊",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "87.0s",
+        "emotion": "disgust",
+        "confidence": 0.7120070457458496,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "90.0s",
+        "emotion": "disgust",
+        "confidence": 0.519744336605072,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "93.0s",
+        "emotion": "disgust",
+        "confidence": 0.621354341506958,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "96.0s",
+        "emotion": "disgust",
+        "confidence": 0.9588476419448853,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "99.0s",
+        "emotion": "disgust",
+        "confidence": 0.9154703617095947,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "102.0s",
+        "emotion": "calm",
+        "confidence": 0.5479016304016113,
+        "emoji": "😌",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "105.0s",
+        "emotion": "disgust",
+        "confidence": 0.4341370165348053,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "108.0s",
+        "emotion": "sad",
+        "confidence": 0.6275281310081482,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.55186927318573,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "3.0s",
+        "emotion": "fearful",
+        "confidence": 0.7606755495071411,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "6.0s",
+        "emotion": "fearful",
+        "confidence": 0.9999560117721558,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      }
+    ],
+    "created_at": "2026-03-10T19:16:43.031112"
+  },
+  "25de7fab-b744-4518-b0dd-0af1051e5f9d": {
+    "session_id": "25de7fab-b744-4518-b0dd-0af1051e5f9d",
+    "meta": {
+      "subject_id": "S002",
+      "age": "22",
+      "gender": "Male",
+      "condition": "clean",
+      "notes": null
+    },
+    "emotions": [
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.55186927318573,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "3.0s",
+        "emotion": "fearful",
+        "confidence": 0.7606755495071411,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "6.0s",
+        "emotion": "fearful",
+        "confidence": 0.9999560117721558,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      }
+    ],
+    "created_at": "2026-03-10T19:32:28.789233"
+  },
+  "0dd9f46a-e846-4d89-997f-f7b1caa7ee37": {
+    "session_id": "0dd9f46a-e846-4d89-997f-f7b1caa7ee37",
+    "meta": {
+      "subject_id": "S003",
+      "age": "22",
+      "gender": "Male",
+      "condition": "clean",
+      "notes": null
+    },
+    "emotions": [
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.6061881184577942,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.7258223295211792,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.6620975136756897,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.4879501163959503,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.7727115750312805,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.4200669229030609,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.8996908664703369,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9285417795181274,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.668960452079773,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.9236131310462952,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.8009176254272461,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.804599940776825,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.9748353362083435,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.7781760692596436,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.5022230744361877,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.8364040851593018,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      }
+    ],
+    "created_at": "2026-03-10T19:33:49.143476"
+  },
+  "40cede2a-0a0a-4803-a92e-13bd9d339220": {
+    "session_id": "40cede2a-0a0a-4803-a92e-13bd9d339220",
+    "meta": {
+      "subject_id": "S0004",
+      "age": "23",
+      "gender": "Male",
+      "condition": "clean",
+      "notes": null
+    },
+    "emotions": [
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.934761106967926,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9488338828086853,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "neutral",
+        "confidence": 0.5311976671218872,
+        "emoji": "😐",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9938448667526245,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.9524932503700256,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.6356918811798096,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9552635550498962,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "angry",
+        "confidence": 0.49365270137786865,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.38113006949424744,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.8965581655502319,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9978639483451843,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9551821947097778,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "angry",
+        "confidence": 0.6369133591651917,
+        "emoji": "😠",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "fearful",
+        "confidence": 0.8957276940345764,
+        "emoji": "😨",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.4385458827018738,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "neutral",
+        "confidence": 0.6740697026252747,
+        "emoji": "😐",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.43218615651130676,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9866980910301208,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "disgust",
+        "confidence": 0.9062216281890869,
+        "emoji": "😒",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.6639886498451233,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.6416590213775635,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.7584455013275146,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      },
+      {
+        "time": "0.0s",
+        "emotion": "sad",
+        "confidence": 0.8682737350463867,
+        "emoji": "😢",
+        "manual_label": null,
+        "flagged": false
+      }
+    ],
+    "created_at": "2026-03-10T23:27:43.611658"
+  }
+}

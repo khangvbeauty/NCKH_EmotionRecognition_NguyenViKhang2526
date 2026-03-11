@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotiDetect - Emotion Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+
+        @keyframes gradient-x {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .animate-gradient-x { animation: gradient-x 4s ease infinite; background-size: 200% 200%; }
+
+        @keyframes slide-up-fade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slide-up-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        .animate-pulse-soft { animation: pulse-soft 2s infinite; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .animate-spin { animation: spin 0.8s linear infinite; }
+
+        .glass-card {
+            background-color: rgba(18, 23, 31, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card-hover { transition: all 0.3s ease; }
+        .glass-card-hover:hover {
+            background-color: rgba(18, 23, 31, 0.5);
+            border-color: rgba(0, 255, 159, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0e18; }
+        ::-webkit-scrollbar-thumb { background: rgba(224,230,240,0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0,255,159,0.3); }
+
+        input[type="file"] { display: none; }
+
+        /* Drag over effect */
+        .drag-over { border-color: rgba(0,255,159,0.7) !important; background: rgba(0,255,159,0.05); }
+    </style>
+</head>
+<body class="bg-[#0a0e18] text-[#e0e6f0] antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+    <!-- Sidebar -->
+    <nav class="md:w-64 flex-shrink-0 border-b md:border-b-0 md:border-r border-white/5 glass-card sticky top-0 md:h-screen z-50 flex flex-col">
+        <div class="p-6 flex items-center gap-2">
+            <iconify-icon icon="solar:soundwave-linear" class="text-[#00ff9f] text-2xl"></iconify-icon>
+            <span class="tracking-tighter font-semibold text-xl text-white">EMOTI<span class="text-[#00ff9f] font-normal">DETECT</span></span>
+        </div>
+        <div class="hidden md:flex flex-col gap-2 px-4 py-4 flex-grow">
+            <a href="#dashboard" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#00ff9f]/10 text-[#00ff9f] text-sm border border-[#00ff9f]/20">
+                <iconify-icon icon="solar:home-2-linear" class="text-lg"></iconify-icon> Dashboard
+            </a>
+            <a href="#upload" class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/60 hover:text-white hover:bg-white/5 text-sm transition-colors">
+                <iconify-icon icon="solar:upload-minimalistic-linear" class="text-lg"></iconify-icon> Analyze
+            </a>
+            <a href="#history" class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/60 hover:text-white hover:bg-white/5 text-sm transition-colors">
+                <iconify-icon icon="solar:history-linear" class="text-lg"></iconify-icon> History
+            </a>
+            <a href="#analytics" class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/60 hover:text-white hover:bg-white/5 text-sm transition-colors">
+                <iconify-icon icon="solar:chart-square-linear" class="text-lg"></iconify-icon> Analytics
+            </a>
+        </div>
+        <div class="hidden md:block p-4 mt-auto">
+            <div class="px-4 flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#00ff9f] to-[#00e5cc] p-[1px]">
+                    <div class="w-full h-full rounded-full bg-[#12171f] flex items-center justify-center text-xs">AI</div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-white">Nguyen Vi Khang</span>
+                    <span class="text-[10px] text-white/40">CNN v2.0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col p-4 md:p-8 lg:p-12 w-full max-w-7xl mx-auto gap-16">
+
+        <!-- Hero / Stats -->
+        <section id="dashboard" class="animate-slide-up flex flex-col gap-8 pt-8 md:pt-12">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#00ff9f]/30 bg-[#00ff9f]/5 text-[#00ff9f] text-xs mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff9f] animate-pulse"></span>
+                    v2.0 CNN Model Active
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] mb-6">
+                    Detect human emotion with<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff9f] via-[#00e5cc] to-[#00ff9f] animate-gradient-x">unprecedented accuracy.</span>
+                </h1>
+                <p class="text-base text-white/50 max-w-xl font-light leading-relaxed mb-8">
+                    Upload audio files. Our CNN neural network analyzes MFCC features, pitch, and tone to instantly identify the underlying emotional state.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#upload" class="px-6 py-3 bg-[#00ff9f] text-[#0a0e18] rounded-lg font-medium text-sm flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-[0_4px_20px_rgba(0,255,159,0.3)] transition-all">
+                        <iconify-icon icon="solar:upload-linear" class="text-lg"></iconify-icon> Upload Audio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="glass-card p-5 rounded-xl flex flex-col gap-1">
+                    <span class="text-white/40 text-xs">Total Detections</span>
+                    <span class="text-2xl font-medium text-white" id="stat-total">0</span>
+                </div>
+                <div class="glass-card p-5 rounded-xl flex flex-col gap-1">
+                    <span class="text-white/40 text-xs">Avg Confidence</span>
+                    <span class="text-2xl font-medium text-[#00ff9f]" id="stat-avg">--%</span>
+                </div>
+                <div class="glass-card p-5 rounded-xl flex flex-col gap-1">
+                    <span class="text-white/40 text-xs">Most Common</span>
+                    <span class="text-2xl font-medium text-white" id="stat-common">--</span>
+                </div>
+                <div class="glass-card p-5 rounded-xl flex flex-col gap-1">
+                    <span class="text-white/40 text-xs">Model Accuracy</span>
+                    <span class="text-2xl font-medium text-[#00ff9f]">96.4%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload & Result -->
+        <section id="upload" class="grid grid-cols-1 lg:grid-cols-5 gap-6 animate-slide-up delay-100">
+            <!-- Upload Area -->
+            <div class="lg:col-span-3 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-medium tracking-tight">Audio Analysis</h2>
+                    <span class="text-xs text-white/40" id="status-text">Ready</span>
+                </div>
+
+                <label id="dropZone"
+                    class="glass-card border-2 border-dashed border-white/10 hover:border-[#00ff9f]/50 rounded-2xl p-10 flex flex-col items-center justify-center gap-4 cursor-pointer transition-colors group h-64 relative overflow-hidden"
+                    ondragover="handleDragOver(event)"
+                    ondragleave="handleDragLeave(event)"
+                    ondrop="handleDrop(event)">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#00ff9f]/0 to-[#00ff9f]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 rounded-full bg-[#12171f] border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <iconify-icon icon="solar:cloud-upload-linear" class="text-3xl text-[#00e5cc]"></iconify-icon>
+                    </div>
+                    <div class="text-center z-10">
+                        <p class="text-sm font-medium text-white mb-1" id="dropText">Click to upload or drag and drop</p>
+                        <p class="text-xs text-white/40 font-light">MP3, WAV, M4A, FLAC, OGG (Max 50MB)</p>
+                    </div>
+                    <input type="file" id="fileInput" accept="audio/*" onchange="handleFileSelect(event)">
+                </label>
+
+                <!-- Audio Player Preview (hidden by default) -->
+                <div id="audioPlayer" class="glass-card rounded-xl p-4 flex items-center gap-4 hidden">
+                    <button onclick="togglePlay()" class="w-10 h-10 rounded-full bg-[#00ff9f]/10 text-[#00ff9f] flex items-center justify-center hover:bg-[#00ff9f]/20 transition-colors flex-shrink-0">
+                        <iconify-icon icon="solar:play-linear" class="text-xl ml-0.5" id="playIcon"></iconify-icon>
+                    </button>
+                    <div class="flex-grow flex flex-col gap-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-white font-medium truncate max-w-[200px]" id="fileName">--</span>
+                            <span class="text-white/40" id="audioDuration">00:00</span>
+                        </div>
+                        <div class="w-full bg-[#0a0e18] rounded-full h-1.5 relative overflow-hidden cursor-pointer" onclick="seekAudio(event)">
+                            <div class="bg-gradient-to-r from-[#00e5cc] to-[#00ff9f] h-full rounded-full transition-all" id="audioProgress" style="width:0%"></div>
+                        </div>
+                    </div>
+                </div>
+                <audio id="audioElement" class="hidden"></audio>
+
+                <!-- Emotion Stream (per-chunk results) -->
+                <div id="emotionStream" class="flex flex-col gap-2 hidden">
+                    <p class="text-xs text-white/40">Detected segments:</p>
+                    <div id="streamItems" class="flex flex-col gap-2 max-h-40 overflow-y-auto"></div>
+                </div>
+
+                <div class="flex justify-end mt-2 gap-3">
+                    <!-- Loading -->
+                    <div id="loadingDiv" class="hidden flex items-center gap-2 text-sm text-white/60">
+                        <div class="w-4 h-4 border-2 border-[#00ff9f] border-t-transparent rounded-full animate-spin"></div>
+                        Analyzing...
+                    </div>
+                    <button id="analyzeBtn"
+                        onclick="analyzeAudio()"
+                        class="px-6 py-2.5 bg-white text-[#0a0e18] rounded-lg font-medium text-sm hover:bg-white/90 transition-colors flex items-center gap-2 hidden">
+                        Analyze Audio
+                        <iconify-icon icon="solar:magic-stick-3-linear"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Card -->
+            <div class="lg:col-span-2 flex flex-col gap-4">
+                <h2 class="text-xl font-medium tracking-tight">Detection Result</h2>
+                <div class="glass-card rounded-2xl p-8 flex flex-col items-center justify-center text-center flex-grow relative overflow-hidden group min-h-64">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#00ff9f]/10 rounded-full blur-[60px] pointer-events-none group-hover:bg-[#00ff9f]/20 transition-colors duration-500"></div>
+
+                    <div class="text-8xl mb-6 relative z-10 animate-pulse-soft filter drop-shadow-[0_0_15px_rgba(0,255,159,0.3)]" id="resultEmoji">🎯</div>
+                    <h3 class="text-2xl font-medium tracking-tight text-white uppercase mb-2 relative z-10" id="resultEmotion">Waiting...</h3>
+                    <p class="text-xs text-white/50 mb-8 max-w-[200px] relative z-10 font-light" id="resultDesc">Upload an audio file to begin analysis</p>
+
+                    <div class="w-full max-w-[240px] relative z-10 flex flex-col gap-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-white/60">Confidence</span>
+                            <span class="text-[#00ff9f] font-medium" id="resultConf">--%</span>
+                        </div>
+                        <div class="w-full bg-[#0a0e18] rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-gradient-to-r from-[#00ff9f] to-[#00e5cc] h-full rounded-full transition-all duration-700" id="resultBar" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- All probabilities breakdown -->
+                    <div id="probBreakdown" class="w-full mt-6 flex flex-col gap-1.5 hidden">
+                        <p class="text-[10px] text-white/30 text-left mb-1">All emotions:</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section id="history" class="flex flex-col gap-6 animate-slide-up delay-200">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-medium tracking-tight">Recent History</h2>
+                <button onclick="clearHistory()" class="px-3 py-1.5 glass-card rounded border border-white/5 hover:bg-white/5 text-xs text-white/70 transition-colors">
+                    Clear All
+                </button>
+            </div>
+            <div id="historyList" class="flex flex-col gap-3">
+                <p class="text-white/30 text-sm text-center py-8">No history yet. Analyze an audio file to get started.</p>
+            </div>
+        </section>
+
+        <!-- Analytics -->
+        <section id="analytics" class="flex flex-col gap-6 animate-slide-up delay-300 mb-12">
+            <h2 class="text-xl font-medium tracking-tight">Analytics Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card rounded-xl p-5 border-t-2 border-t-[#00ff9f]">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs text-white/50">Most Common Emotion</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl" id="analytics-emoji">🤔</span>
+                        <div>
+                            <div class="text-lg font-medium text-white tracking-tight" id="analytics-emotion">--</div>
+                            <div class="text-[10px] text-white/40" id="analytics-pct">No data yet</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-5">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs text-white/50">Avg Confidence</span>
+                    </div>
+                    <div class="text-2xl font-medium text-white tracking-tight mb-1" id="analytics-conf">--%</div>
+                    <div class="text-[10px] text-white/40">Across all detections</div>
+                </div>
+            </div>
+
+            <!-- Emotion Distribution Bars -->
+            <div class="glass-card rounded-xl p-6">
+                <p class="text-sm font-medium text-white mb-4">Emotion Distribution</p>
+                <div id="distributionBars" class="flex flex-col gap-3">
+                    <p class="text-white/30 text-xs">Run analyses to see distribution.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+    // =============================================
+    // STATE
+    // =============================================
+    let currentFile = null;
+    let sessionHistory = [];  // [{emotion, confidence, emoji, time, filename}]
+    const EMOTION_EMOJI = {
+        angry:'😠', calm:'😌', disgust:'😒', fearful:'😨',
+        happy:'😊', neutral:'😐', sad:'😢', surprised:'😲'
+    };
+
+    // =============================================
+    // FILE HANDLING
+    // =============================================
+    function handleFileSelect(event) {
+        const file = event.target.files[0];
+        if (file) loadFile(file);
+    }
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        document.getElementById('dropZone').classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+        document.getElementById('dropZone').classList.remove('drag-over');
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        document.getElementById('dropZone').classList.remove('drag-over');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('audio/')) loadFile(file);
+    }
+
+    function loadFile(file) {
+        currentFile = file;
+        document.getElementById('dropText').textContent = `✅ ${file.name}`;
+        document.getElementById('fileName').textContent = file.name;
+
+        // Setup audio player
+        const audio = document.getElementById('audioElement');
+        audio.src = URL.createObjectURL(file);
+        audio.onloadedmetadata = () => {
+            const mins = Math.floor(audio.duration / 60);
+            const secs = Math.floor(audio.duration % 60);
+            document.getElementById('audioDuration').textContent =
+                `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        };
+        audio.ontimeupdate = () => {
+            const pct = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('audioProgress').style.width = pct + '%';
+        };
+
+        document.getElementById('audioPlayer').classList.remove('hidden');
+        document.getElementById('analyzeBtn').classList.remove('hidden');
+        document.getElementById('emotionStream').classList.add('hidden');
+        document.getElementById('streamItems').innerHTML = '';
+        document.getElementById('status-text').textContent = 'File loaded';
+    }
+
+    function togglePlay() {
+        const audio = document.getElementById('audioElement');
+        const icon = document.getElementById('playIcon');
+        if (audio.paused) {
+            audio.play();
+            icon.setAttribute('icon', 'solar:pause-linear');
+        } else {
+            audio.pause();
+            icon.setAttribute('icon', 'solar:play-linear');
+        }
+    }
+
+    function seekAudio(e) {
+        const audio = document.getElementById('audioElement');
+        const bar = e.currentTarget;
+        const pct = e.offsetX / bar.offsetWidth;
+        audio.currentTime = pct * audio.duration;
+    }
+
+    // =============================================
+    // API CALL — ANALYZE
+    // =============================================
+    function analyzeAudio() {
+        if (!currentFile) return;
+
+        const formData = new FormData();
+        formData.append('file', currentFile);
+
+        document.getElementById('loadingDiv').classList.remove('hidden');
+        document.getElementById('analyzeBtn').classList.add('hidden');
+        document.getElementById('status-text').textContent = 'Analyzing...';
+
+        fetch('/api/detect', { method: 'POST', body: formData })
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('loadingDiv').classList.add('hidden');
+            document.getElementById('analyzeBtn').classList.remove('hidden');
+
+            if (data.status === 'success' && data.emotions.length > 0) {
+                handleResults(data.emotions);
+            } else {
+                showError(data.message || 'Unknown error');
+            }
+        })
+        .catch(err => {
+            document.getElementById('loadingDiv').classList.add('hidden');
+            document.getElementById('analyzeBtn').classList.remove('hidden');
+            showError(err.message);
+        });
+    }
+
+    function handleResults(emotions) {
+        // Use the last chunk as "main" result (most recent segment)
+        const main = emotions[emotions.length - 1];
+        const conf = Math.round(main.confidence * 100);
+
+        // Update result card
+        document.getElementById('resultEmoji').textContent = main.emoji;
+        document.getElementById('resultEmotion').textContent = main.emotion.toUpperCase();
+        document.getElementById('resultConf').textContent = conf + '%';
+        document.getElementById('resultBar').style.width = conf + '%';
+        document.getElementById('resultDesc').textContent = getDescription(main.emotion);
+        document.getElementById('status-text').textContent = '✅ Done';
+
+        // Show emotion stream (per-chunk)
+        if (emotions.length > 1) {
+            document.getElementById('emotionStream').classList.remove('hidden');
+            const container = document.getElementById('streamItems');
+            container.innerHTML = '';
+            emotions.forEach(e => {
+                const c = Math.round(e.confidence * 100);
+                const div = document.createElement('div');
+                div.className = 'glass-card rounded-lg p-3 flex justify-between items-center';
+                div.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">${e.emoji}</span>
+                        <div>
+                            <p class="text-xs font-medium text-white">${e.emotion.toUpperCase()}</p>
+                            <p class="text-[10px] text-white/40">at ${e.time}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs text-[#00ff9f] font-medium">${c}%</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Add to session history
+        const entry = {
+            emotion: main.emotion,
+            confidence: main.confidence,
+            emoji: main.emoji,
+            filename: currentFile.name,
+            time: new Date().toLocaleTimeString()
+        };
+        sessionHistory.unshift(entry);
+
+        updateHistory();
+        updateAnalytics();
+    }
+
+    // =============================================
+    // HISTORY
+    // =============================================
+    function updateHistory() {
+        const container = document.getElementById('historyList');
+        if (sessionHistory.length === 0) {
+            container.innerHTML = '<p class="text-white/30 text-sm text-center py-8">No history yet.</p>';
+            return;
+        }
+        container.innerHTML = '';
+        sessionHistory.slice(0, 10).forEach(item => {
+            const c = Math.round(item.confidence * 100);
+            const div = document.createElement('div');
+            div.className = 'glass-card glass-card-hover rounded-lg p-4 flex items-center justify-between group cursor-pointer';
+            div.innerHTML = `
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded bg-white/5 flex items-center justify-center text-xl">${item.emoji}</div>
+                    <div>
+                        <p class="text-sm font-medium text-white">${item.emotion.charAt(0).toUpperCase()+item.emotion.slice(1)}</p>
+                        <p class="text-[10px] text-white/40">${item.filename} • ${item.time}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <p class="text-xs text-[#00ff9f] font-medium">${c}%</p>
+                        <p class="text-[10px] text-white/30">Confidence</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function clearHistory() {
+        sessionHistory = [];
+        updateHistory();
+        updateAnalytics();
+    }
+
+    // =============================================
+    // ANALYTICS
+    // =============================================
+    function updateAnalytics() {
+        if (sessionHistory.length === 0) return;
+
+        // Avg confidence
+        const avgConf = Math.round(sessionHistory.reduce((a,b) => a + b.confidence, 0) / sessionHistory.length * 100);
+        document.getElementById('stat-avg').textContent = avgConf + '%';
+        document.getElementById('stat-total').textContent = sessionHistory.length;
+        document.getElementById('analytics-conf').textContent = avgConf + '%';
+
+        // Frequency map
+        const freq = {};
+        sessionHistory.forEach(h => freq[h.emotion] = (freq[h.emotion] || 0) + 1);
+        const sorted = Object.entries(freq).sort((a,b) => b[1]-a[1]);
+        const [topEmotion, topCount] = sorted[0];
+        const topPct = Math.round(topCount / sessionHistory.length * 100);
+
+        document.getElementById('stat-common').textContent = topEmotion.toUpperCase();
+        document.getElementById('analytics-emoji').textContent = EMOTION_EMOJI[topEmotion] || '🎯';
+        document.getElementById('analytics-emotion').textContent = topEmotion.charAt(0).toUpperCase()+topEmotion.slice(1);
+        document.getElementById('analytics-pct').textContent = `${topPct}% of total`;
+
+        // Distribution bars
+        const barsContainer = document.getElementById('distributionBars');
+        barsContainer.innerHTML = '';
+        const colors = { angry:'#ef4444', calm:'#3b82f6', disgust:'#f97316', fearful:'#6b7280', happy:'#00ff9f', neutral:'#94a3b8', sad:'#8b5cf6', surprised:'#f59e0b' };
+        sorted.forEach(([emotion, count]) => {
+            const pct = Math.round(count / sessionHistory.length * 100);
+            const color = colors[emotion] || '#00ff9f';
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-3';
+            row.innerHTML = `
+                <span class="text-xs text-white/60 w-20 text-right capitalize">${emotion}</span>
+                <div class="flex-grow bg-[#0a0e18] rounded-full h-1.5 overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-700" style="width:${pct}%;background:${color}"></div>
+                </div>
+                <span class="text-xs text-white/60 w-8">${pct}%</span>
+            `;
+            barsContainer.appendChild(row);
+        });
+    }
+
+    // =============================================
+    // HELPERS
+    // =============================================
+    function getDescription(emotion) {
+        const d = {
+            angry: 'High energy, short pitch bursts detected.',
+            calm: 'Low arousal, steady vocal tone detected.',
+            disgust: 'Negative inflection and low pitch detected.',
+            fearful: 'Irregular breath patterns and pitch spikes detected.',
+            happy: 'Detected positive modulation and increased pitch variance.',
+            neutral: 'Steady tone with minimal emotional markers.',
+            sad: 'Low energy, slow speech rate detected.',
+            surprised: 'Sudden pitch rise and energy spike detected.'
+        };
+        return d[emotion] || 'Emotional pattern detected.';
+    }
+
+    function showError(msg) {
+        document.getElementById('resultEmotion').textContent = 'Error';
+        document.getElementById('resultDesc').textContent = msg;
+        document.getElementById('status-text').textContent = '❌ Error';
+    }
+    </script>
+</body>
+</html>

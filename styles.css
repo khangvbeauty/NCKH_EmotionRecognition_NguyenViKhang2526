@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .glass-card {
+    @apply bg-opacity-30 backdrop-blur-xl border border-white border-opacity-5 rounded-lg;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-opacity-50 border-opacity-30 border-primary transform -translate-y-0.5 shadow-xl;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary to-secondary text-dark rounded-lg font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl;
+  }
+
+  .emotion-card {
+    @apply glass-card glass-card-hover rounded-lg p-4 flex items-center justify-between mb-2;
+  }
+}
+
+@layer utilities {
+  .animate-slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-gradient-x {
+    animation: gradientX 4s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent;
+  }
+}

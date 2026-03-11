@@ -1,0 +1,16 @@
+[theme]
+primaryColor = "#6366f1"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f8fafc"
+textColor = "#1e293b"
+font = "sans serif"
+
+[client]
+showErrorDetails = false
+maxUploadSize = 100
+
+[server]
+port = 8501
+headless = true
+runOnSave = true
+enableXsrfProtection = true
